@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152d">
+  <meta name="description" content="A tiny, twinkly Christmas arcade for cozy movie nights, snow pals, and main-character winter energy.">
+  <title>merry main character ✦ a tiny holiday arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #17172d;
+      --night: #101326;
+      --night-2: #171a35;
+      --cream: #fff8ee;
+      --muted: #aeb2ce;
+      --pink: #ff8cbb;
+      --pink-soft: #ffc6dc;
+      --mint: #9bf1d2;
+      --yellow: #ffe29b;
+      --line: rgba(255,255,255,.13);
+      --glass: rgba(27,30,57,.72);
+      --shadow: 0 22px 70px rgba(4,6,20,.28);
+      font-family: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream); overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% -18%, #3a315d 0%, #20213f 27%, #11152b 62%, #0d1021 100%);
+    }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .35;
+      background: radial-gradient(circle at 17% 18%, rgba(255,143,190,.12), transparent 24%), radial-gradient(circle at 89% 32%, rgba(132,210,223,.1), transparent 25%); }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 42px)); margin: 0 auto; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 11px; background: linear-gradient(145deg,#ffa5c9,#d8b8ff); color: #30223d; font-size: 17px; box-shadow: 0 6px 22px #ff88bd42; }
+    .brand span:last-child em { color: var(--pink); font-style: normal; }
+    .top-links { display: flex; gap: 23px; align-items: center; color: #c4c6d8; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .top-links a { color: inherit; text-decoration: none; transition: color .2s; }
+    .top-links a:hover { color: var(--pink-soft); }
+    .snow-toggle { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.05); padding: 8px 12px; border-radius: 999px; color: var(--cream); cursor: pointer; font-size: 11px; font-weight: 700; }
+    .snow-toggle .switch { width: 24px; height: 14px; border-radius: 20px; background: #69708f; position: relative; transition: background .2s; }
+    .snow-toggle .switch::after { content: ''; position: absolute; width: 10px; height: 10px; left: 2px; top: 2px; background: white; border-radius: 100%; transition: transform .2s; }
+    .snow-toggle[aria-pressed="true"] .switch { background: #e987b7; }
+    .snow-toggle[aria-pressed="true"] .switch::after { transform: translateX(10px); }
+    .hero { position: relative; min-height: 490px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; padding: 42px 0 37px; }
+    .hero-copy { position: relative; z-index: 1; padding: 8px 0 15px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,200,222,.2); background: rgba(255,166,203,.07); color: #ffd3e4; text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+    .eyebrow .live-dot { width: 6px; height: 6px; border-radius: 100%; background: var(--mint); box-shadow: 0 0 9px var(--mint); }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(54px, 7.7vw, 96px); line-height: .95; letter-spacing: -.065em; margin: 23px 0 17px; font-weight: 700; }
+    h1 span { display: block; color: var(--pink); font-style: italic; text-shadow: 0 7px 38px #ff86bd37; }
+    .hero-copy p { color: #bdc0d5; max-width: 430px; font-size: 15px; line-height: 1.75; margin: 0 0 24px; }
+    .hero-copy p strong { color: #f7dbed; font-weight: 600; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+    .pill { border: 0; border-radius: 999px; padding: 13px 18px; color: #251e33; background: var(--pink-soft); font-size: 12px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 9px 24px #f389b52a; transition: transform .2s, box-shadow .2s; }
+    .pill:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #f389b54c; }
+    .pill.ghost { color: var(--cream); background: rgba(255,255,255,.06); border: 1px solid var(--line); box-shadow: none; }
+    .tiny-note { font-size: 10px; color: #9297b5; margin-top: 16px; letter-spacing: .02em; }
+    .hero-art { position: relative; min-height: 397px; display: grid; place-items: center; }
+    .moon { position: absolute; width: 220px; height: 220px; border-radius: 50%; top: 35px; right: 62px; background: radial-gradient(circle at 34% 30%, #ffe7bb, #f6b7d1 61%, #d893c2); opacity: .9; filter: drop-shadow(0 0 50px #f5a4ce4d); animation: moonfloat 6s ease-in-out infinite; }
+    .moon::after { content: '✦'; position: absolute; left: 42px; top: 51px; color: #fff7e5; font-size: 16px; text-shadow: 30px 31px #fff7e5, 108px 22px #fff7e5, 77px 113px #fff7e5; opacity: .85; }
+    @keyframes moonfloat { 50% { transform: translateY(-8px); } }
+    .hill { position: absolute; bottom: 1px; height: 138px; background: linear-gradient(180deg,#d3dbef,#aab8da); filter: drop-shadow(0 -5px 24px #d2ddff12); }
+    .hill.one { left: -28px; width: 70%; border-radius: 55% 47% 0 0 / 40% 58% 0 0; transform: rotate(-4deg); }
+    .hill.two { right: -45px; bottom: -5px; width: 70%; height: 112px; border-radius: 57% 42% 0 0 / 58% 45% 0 0; transform: rotate(4deg); background: linear-gradient(180deg,#b8c6e2,#899fc8); }
+    .cabin { position: absolute; z-index: 2; bottom: 82px; right: 22%; width: 145px; height: 102px; border: 2px solid #322942; background: #a96569; border-radius: 4px 4px 0 0; box-shadow: 0 13px 30px #11152b25; }
+    .cabin::before { content: ''; position: absolute; width: 111px; height: 77px; left: 15px; top: -53px; background: #60415a; clip-path: polygon(50% 0,100% 70%,90% 70%,90% 100%,10% 100%,10% 70%,0 70%); }
+    .cabin::after { content: ''; position: absolute; width: 18px; height: 27px; left: 60px; bottom: 0; border-radius: 9px 9px 0 0; background: #573346; box-shadow: -42px -23px 0 -3px #ffe2ac, 48px -23px 0 -3px #ffe2ac; }
+    .cabin-window { position: absolute; top: 11px; left: 15px; width: 26px; height: 25px; border: 3px solid #583a50; background: #ffe5a4; box-shadow: 0 0 22px #ffe5a4a8; }
+    .cabin-window.right { left: auto; right: 15px; }
+    .cabin-window::after { content: ''; position: absolute; height: 100%; left: 48%; border-left: 2px solid #583a50; }
+    .tree { position: absolute; z-index: 3; bottom: 85px; color: #31495e; text-shadow: 2px 1px #26334a; line-height: .75; font-size: 78px; }
+    .tree.t1 { left: 12%; font-size: 63px; color: #34495d; }
+    .tree.t2 { right: 12%; font-size: 86px; color: #34465f; }
+    .tree::after { content: '•'; position: absolute; color: #ffd08e; font-size: 12px; text-shadow: 12px 15px #ff8eb8,-12px 23px #9bf1d2; top: 21px; left: 47%; }
+    .art-label { position: absolute; right: 0; top: 22px; z-index: 4; border: 1px solid #ffffff24; border-radius: 14px; padding: 9px 12px; color: #f3d9ed; font-size: 10px; letter-spacing: .08em; background: #1a1d37ac; transform: rotate(5deg); }
+    .art-label strong { display: block; font-size: 12px; color: white; letter-spacing: 0; margin-top: 3px; }
+    .hero-sparkle { position: absolute; color: #ffe2ad; animation: blink 2.4s ease infinite; }
+    .spark-a { left: 9%; top: 24%; font-size: 17px; }.spark-b { right: 12%; top: 42%; font-size: 12px; animation-delay: .8s; }.spark-c { left: 22%; bottom: 28%; font-size: 11px; animation-delay: 1.3s; }
+    @keyframes blink { 50% { opacity: .25; transform: scale(.7) rotate(22deg); } }
+    .ticker { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); overflow: hidden; background: rgba(255,255,255,.025); }
+    .ticker-track { display: flex; width: max-content; align-items: center; gap: 26px; padding: 12px 0; animation: drift 38s linear infinite; color: #afb3cc; font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: .16em; }
+    .ticker-track span:nth-child(3n) { color: var(--pink); }.ticker-track i { color: #f6d897; font-style: normal; font-size: 14px; }
+    @keyframes drift { to { transform: translateX(-30%); } }
+    .section { padding: 66px 0 14px; scroll-margin-top: 28px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .section-kicker { color: var(--mint); text-transform: uppercase; letter-spacing: .16em; font-size: 9px; font-weight: 800; margin-bottom: 8px; }
+    h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px,4vw,43px); line-height: 1.05; letter-spacing: -.035em; }
+    .section-head p { margin: 8px 0 0; color: #aeb2ca; font-size: 12px; line-height: 1.6; }
+    .micro-tag { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: #c4c5d8; font-size: 10px; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 16px; }
+    .card { border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(34,37,68,.83), rgba(24,27,53,.78)); box-shadow: var(--shadow); overflow: hidden; }
+    .card-pad { padding: 19px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .card-title { font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+    .card-sub { color: #a2a7c1; font-size: 10px; margin-top: 4px; }
+    .mini-chip { border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 6px 9px; color: #cbcee0; font-size: 9px; font-weight: 700; }
+    .snow-stage { position: relative; height: 287px; margin-top: 16px; border-radius: 15px; overflow: hidden; background: radial-gradient(ellipse at 50% -10%,#76719c 0,#535278 42%,#43496c 100%); }
+    .snow-stage::before { content: ''; position: absolute; inset: 0; opacity: .28; background-image: radial-gradient(#fff 1px,transparent 1px); background-size: 26px 26px; }
+    .stage-moon { position: absolute; width: 54px; height: 54px; border-radius: 50%; right: 32px; top: 23px; background: #ffe5b5; box-shadow: 0 0 32px #ffe0aa77; }
+    .stage-ground { position: absolute; left: -10%; right: -10%; bottom: -46px; height: 106px; background: #e9effb; border-radius: 50% 50% 0 0; }
+    .snowpal { position: absolute; left: 50%; bottom: 35px; transform: translateX(-50%); width: 170px; height: 223px; }
+    .ball { position: absolute; border-radius: 50%; background: linear-gradient(140deg,#fff,#dfe7f3); box-shadow: inset -7px -8px 11px #bcc9dc45, 0 8px 19px #2a324c36; }
+    .ball.bottom { width: 118px; height: 118px; bottom: 0; left: 26px; }
+    .ball.middle { width: 91px; height: 91px; bottom: 94px; left: 40px; }
+    .ball.head { width: 66px; height: 66px; bottom: 169px; left: 53px; }
+    .snow-eyes { position: absolute; top: 38px; left: 73px; display: flex; gap: 18px; z-index: 2; }
+    .snow-eyes i { width: 5px; height: 6px; background: #3f4058; border-radius: 50%; }
+    .snow-nose { position: absolute; z-index: 2; top: 48px; left: 83px; color: #f49a6e; font-size: 19px; line-height: 1; transform: rotate(10deg); }
+    .snow-smile { position: absolute; top: 58px; left: 78px; color: #77758a; font-size: 10px; letter-spacing: 1px; z-index: 2; }
+    .snow-scarf { position: absolute; left: 43px; bottom: 95px; width: 83px; height: 14px; z-index: 3; border-radius: 6px; background: #ed8daf; box-shadow: 0 2px 2px #8e6676; transform: rotate(-4deg); }
+    .snow-scarf::after { content: ''; position: absolute; left: 17px; top: 8px; width: 15px; height: 35px; border-radius: 0 0 7px 7px; background: inherit; transform: rotate(8deg); }
+    .snow-hat { --trim: #f4c6d7; position: absolute; z-index: 4; left: 63px; top: 11px; width: 49px; height: 29px; background: #7869a4; border-radius: 8px 8px 2px 2px; box-shadow: 0 5px 0 var(--trim); transform: rotate(-7deg); }
+    .snow-hat::before { content: ''; position: absolute; top: -15px; left: 10px; width: 27px; height: 20px; border-radius: 50%; background: var(--trim); }
+    .snow-hat::after { content: ''; position: absolute; top: 1px; left: 0; right: 0; height: 6px; background: #ffe8ef; }
+    .snow-arm { position: absolute; z-index: 0; width: 54px; height: 6px; top: 122px; background: #76534c; border-radius: 5px; }
+    .snow-arm.left { left: 0; transform: rotate(20deg); }.snow-arm.right { right: 1px; transform: rotate(-19deg); }
+    .snow-arm::after { content: ''; position: absolute; right: -5px; top: -12px; width: 18px; height: 15px; border-radius: 60% 40%; border-top: 4px solid #76534c; transform: rotate(20deg); }
+    .snowpal.bounce { animation: bop .3s ease; }
+    @keyframes bop { 50% { transform: translateX(-50%) translateY(-9px) rotate(3deg); } }
+    .decor-row { display: flex; align-items: center; justify-content: space-between; gap: 11px; margin-top: 15px; }
+    .decor-hint { color: #aeb2c8; font-size: 10px; }
+    .decor-buttons { display: flex; gap: 7px; }
+    .icon-btn { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.055); cursor: pointer; font-size: 16px; transition: transform .18s, background .18s; }
+    .icon-btn:hover { transform: translateY(-3px) rotate(-4deg); background: #ffffff17; }
+    .snow-status { height: 17px; margin-top: 8px; color: var(--mint); font-size: 10px; }
+    .side-stack { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
+    .music-card { position: relative; background: linear-gradient(140deg,#32305a,#292340 72%,#442d51); }
+    .music-card::after { content: '✳'; position: absolute; right: 14px; top: 52px; font-size: 103px; color: rgba(255,255,255,.035); transform: rotate(15deg); pointer-events: none; }
+    .now-playing { display: flex; align-items: center; gap: 13px; margin: 18px 0 15px; position: relative; z-index: 1; }
+    .record { flex: 0 0 54px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle,#17172d 0 4px,#292841 5px 6px); box-shadow: 0 7px 18px #15132780; animation: spin 6s linear infinite; animation-play-state: paused; }
+    .record.playing { animation-play-state: running; }
+    .record::after { content: ''; width: 15px; height: 15px; border-radius: 50%; background: linear-gradient(135deg,#ff9fc5,#f3d59d); border: 3px solid #24223a; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .track-name { font-family: 'Playfair Display',serif; font-size: 18px; }
+    .track-meta { color: #b9bbcf; font-size: 10px; margin-top: 4px; }
+    .eq { margin-left: auto; height: 27px; display: flex; align-items: center; gap: 3px; }
+    .eq i { width: 3px; height: 8px; border-radius: 4px; background: var(--mint); opacity: .55; }
+    .eq i:nth-child(2) { height: 17px; }.eq i:nth-child(3) { height: 11px; }.eq i:nth-child(4) { height: 22px; }.eq i:nth-child(5) { height: 7px; }
+    .eq.on i { animation: equalize .48s ease-in-out infinite alternate; opacity: 1; }.eq.on i:nth-child(2n) { animation-delay: .2s; }.eq.on i:nth-child(3n) { animation-delay: .34s; }
+    @keyframes equalize { to { transform: scaleY(.3); } }
+    .player-controls { display: flex; gap: 8px; align-items: center; position: relative; z-index: 1; }
+    .play-btn { width: 37px; height: 37px; border: 0; border-radius: 50%; background: var(--pink-soft); color: #302036; cursor: pointer; font-size: 14px; }
+    .next-btn,.volume-btn { border: 1px solid #ffffff1f; background: #ffffff0a; width: 33px; height: 33px; border-radius: 50%; cursor: pointer; font-size: 12px; }
+    .volume { margin-left: auto; height: 3px; width: 61px; border-radius: 4px; background: #ffffff3a; position: relative; }
+    .volume::after { content: ''; position: absolute; left: 0; top: -2px; width: 38px; height: 7px; border-radius: 4px; background: #ffa6c8; }
+    .track-progress { height: 3px; background: #ffffff24; border-radius: 4px; margin: 13px 0 0; overflow: hidden; position: relative; z-index: 1; }
+    .track-progress i { display: block; width: 0; height: 100%; background: var(--pink); border-radius: inherit; }
+    .playing .track-progress i { animation: progress 22s linear infinite; }
+    @keyframes progress { to { width: 100%; } }
+    .game-card { background: linear-gradient(145deg,#263e51,#22364a 67%,#25304e); }
+    .game-card .card-sub { max-width: 200px; }
+    .cookie-field { height: 107px; border-radius: 13px; margin-top: 15px; position: relative; overflow: hidden; background: linear-gradient(180deg,#a4d8db22,#f2b27e1c); border: 1px solid #ffffff16; }
+    .cookie-field::before { content: 'catch the cookie before it hits the cocoa ☕'; position: absolute; top: 11px; left: 12px; color: #cccedc; font-size: 9px; letter-spacing: .04em; }
+    .cookie-target { display: none; position: absolute; top: 43px; left: 50%; transform: translateX(-50%); border: 0; background: transparent; cursor: pointer; font-size: 27px; transition: left .18s, top .18s; filter: drop-shadow(0 2px 4px #1b193a); }
+    .cookie-target.active { display: block; animation: cookie-drop 1.4s linear infinite; }
+    @keyframes cookie-drop { from { top: 39px; } to { top: 80px; } }
+    .game-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+    .start-game { padding: 8px 12px; font-size: 10px; }
+    .score { color: #d9dbee; font-size: 10px; }.score strong { color: var(--yellow); font-size: 13px; }
+    .movie-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .movie-card { position: relative; min-height: 144px; border-radius: 17px; padding: 14px; overflow: hidden; border: 1px solid var(--line); background: #232641; }
+    .movie-card::before { content: ''; position: absolute; width: 133px; height: 133px; border-radius: 50%; right: -39px; bottom: -46px; opacity: .46; background: radial-gradient(circle at 36% 32%,#fff1ba,#e993b3 70%); }
+    .movie-card:nth-child(2)::before { background: radial-gradient(circle at 36% 32%,#e4fff2,#95b8ca 70%); }
+    .movie-card:nth-child(3)::before { background: radial-gradient(circle at 36% 32%,#ffe0b1,#987ec4 70%); }
+    .movie-emoji { font-size: 26px; position: relative; z-index: 1; }.movie-mood { position: relative; z-index: 1; display: inline-block; margin-top: 17px; font-size: 8px; font-weight: 800; color: #f9c4d9; letter-spacing: .14em; text-transform: uppercase; }
+    .movie-card h3 { position: relative; z-index: 1; margin: 4px 0 5px; font-family: 'Playfair Display',serif; font-size: 17px; }.movie-card p { position: relative; z-index: 1; margin: 0; max-width: 195px; color: #b9bbcf; font-size: 9px; line-height: 1.5; }
+    .movie-card .mood-sticker { position: absolute; right: 14px; top: 14px; z-index: 2; font-size: 9px; color: #23213a; padding: 5px 7px; background: #f6dba3; border-radius: 999px; font-weight: 800; transform: rotate(5deg); }
+    .bottom-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 16px; }
+    .prompt-card { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg,#544364,#382e50 67%,#263553); }
+    .prompt-card .prompt { font-family: 'Playfair Display',serif; font-size: clamp(19px,2vw,26px); line-height: 1.28; max-width: 410px; margin: 19px 0; }
+    .prompt-foot { display: flex; justify-content: space-between; align-items: center; color: #d3c3df; font-size: 9px; }
+    .prompt-foot button { border: 1px solid #ffffff2b; border-radius: 999px; padding: 8px 11px; background: #ffffff10; cursor: pointer; font-size: 9px; font-weight: 700; }
+    .quest-card { min-height: 190px; }
+    .quest-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 15px; }
+    .quest { display: flex; align-items: center; gap: 9px; padding: 10px; min-height: 46px; border: 1px solid #ffffff14; border-radius: 12px; background: #ffffff05; color: #c7c9da; font-size: 10px; cursor: pointer; text-align: left; transition: border .2s, background .2s, transform .2s; }
+    .quest:hover { transform: translateY(-1px); border-color: #f6a8c688; }.quest.done { color: #9bf1d2; background: #9bf1d211; border-color: #9bf1d246; text-decoration: line-through; text-decoration-color: #9bf1d2; }
+    .quest span { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 8px; background: #ffffff0c; font-size: 12px; }
+    .quest-count { color: #9cf0d4; font-size: 9px; margin-top: 11px; }
+    .footer { padding: 50px 0 34px; display: flex; justify-content: space-between; gap: 20px; color: #858aa8; font-size: 9px; }
+    .footer strong { color: #d3c2d9; }.footer a { color: #c9b1d8; text-decoration: none; }
+    #snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+    .flake { position: absolute; top: -10px; color: #fff; text-shadow: 0 0 9px #d5e4ff; animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite; opacity: .75; }
+    @keyframes snowfall { to { transform: translate3d(var(--sway),110vh,0) rotate(330deg); } }
+    .toast { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translate(-50%,20px); opacity: 0; pointer-events: none; padding: 11px 15px; border-radius: 999px; border: 1px solid #ffffff21; background: #25233f; box-shadow: 0 10px 30px #05061288; color: #fff0f6; font-size: 11px; transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 540px); }.topbar { height: 65px; }.top-links { display: none; }.hero { grid-template-columns: 1fr; padding: 45px 0 13px; min-height: auto; }.hero-copy { padding: 0; }.hero-art { min-height: 320px; margin-top: 8px; }.moon { width: 175px; height: 175px; right: 19%; top: 22px; }.cabin { bottom: 71px; right: 24%; transform: scale(.88); transform-origin: bottom; }.tree.t1 { left: 9%; }.tree.t2 { right: 8%; }.hill { height: 115px; }.section { padding-top: 49px; }.grid,.bottom-grid { grid-template-columns: 1fr; }.side-stack { grid-template-rows: auto auto; }.movie-strip { grid-template-columns: 1fr; }.movie-card { min-height: 128px; }.movie-card p { max-width: 230px; }.section-head { align-items: start; flex-direction: column; gap: 10px; }.micro-tag { align-self: start; }.snow-stage { height: 275px; }.footer { padding: 38px 0 25px; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div id="snowfall" aria-hidden="true"></div>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Merry Main Character home"><span class="brand-mark">✳</span><span>merry <em>main character</em></span></a>
+    <nav class="top-links" aria-label="Page sections"><a href="#arcade">the arcade</a><a href="#watchlist">movie mood</a><a href="#quests">side quests</a></nav>
+    <button class="snow-toggle" id="snowToggle" aria-pressed="true"><span class="switch"></span><span>snow on</span></button>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> your holiday side quest starts here</div>
+        <h1 id="hero-title">merry little<span>main character.</span></h1>
+        <p>A soft-launch into the coziest time of year. <strong>Big blanket energy, tiny festive chaos, absolutely no plot holes.</strong></p>
+        <div class="hero-actions"><a class="pill" href="#arcade">enter the snow day ↘</a><button class="pill ghost" id="surpriseBtn">surprise me ✨</button></div>
+        <div class="tiny-note">✦ curated for cocoa breaks & “one more movie” nights</div>
+      </div>
+      <div class="hero-art" aria-label="A cozy cabin under a glowing moon in a snowy forest">
+        <span class="hero-sparkle spark-a">✦</span><span class="hero-sparkle spark-b">✧</span><span class="hero-sparkle spark-c">✦</span>
+        <div class="moon"></div><div class="art-label">north pole forecast<strong>100% chance of cozy</strong></div>
+        <div class="tree t1">▲</div><div class="tree t2">▲</div>
+        <div class="cabin"><span class="cabin-window"></span><span class="cabin-window right"></span></div>
+        <div class="hill one"></div><div class="hill two"></div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>festive delulu</span><i>✦</i><span>cocoa-core</span><i>✧</i><span>soft launch: winter</span><i>✦</i><span>snow day supremacy</span><i>✧</i><span>main character weather</span><i>✦</i><span>festive delulu</span><i>✧</i><span>cocoa-core</span><i>✦</i><span>soft launch: winter</span><i>✧</i><span>snow day supremacy</span><i>✦</i><span>main character weather</span><i>✧</i></div></div>
+
+    <section class="wrap section" id="arcade">
+      <div class="section-head"><div><div class="section-kicker">01 / your tiny winter arcade</div><h2>make a snow pal. name them something iconic.</h2><p>Every snow-person is a 10/10. The accessories are just lore.</p></div><span class="micro-tag">✦ no mittens required</span></div>
+      <div class="grid">
+        <article class="card card-pad">
+          <div class="card-top"><div><div class="card-title">snowman studio</div><div class="card-sub">tap a little accessory to style your snow icon</div></div><span class="mini-chip">studio open ✷</span></div>
+          <div class="snow-stage" id="snowStage">
+            <div class="stage-moon"></div><div class="stage-ground"></div>
+            <div class="snowpal" id="snowpal" aria-label="A decorated snow person">
+              <div class="snow-arm left"></div><div class="snow-arm right"></div>
+              <div class="ball bottom"></div><div class="ball middle"></div><div class="ball head"></div>
+              <div class="snow-eyes"><i></i><i></i></div><div class="snow-nose">◂</div><div class="snow-smile">⌣⌣</div>
+              <div class="snow-scarf" id="snowScarf"></div><div class="snow-hat" id="snowHat"></div>
+            </div>
+          </div>
+          <div class="decor-row"><span class="decor-hint">style your legend →</span><div class="decor-buttons">
+            <button class="icon-btn" data-style="hat" aria-label="Change snow person's hat">🎩</button><button class="icon-btn" data-style="scarf" aria-label="Change snow person's scarf">🧣</button><button class="icon-btn" data-style="face" aria-label="Change snow person's face">😊</button><button class="icon-btn" data-style="arms" aria-label="Toggle snow person's arms">🪵</button><button class="icon-btn" data-style="name" aria-label="Give snow person a name">💌</button>
+          </div></div><div class="snow-status" id="snowStatus" aria-live="polite">meet your new bestie: a lil snow bean</div>
+        </article>
+        <div class="side-stack">
+          <article class="card card-pad music-card" id="musicCard">
+            <div class="card-top"><div><div class="card-title">north pole FM</div><div class="card-sub">100% original, 0% skips</div></div><span class="mini-chip">browser-made ♬</span></div>
+            <div class="now-playing"><div class="record" id="record"></div><div><div class="track-name" id="trackName">Cocoa After Hours</div><div class="track-meta" id="trackMeta">winter lofi · a lil sparkle mix</div></div><div class="eq" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="player-controls"><button class="play-btn" id="playBtn" aria-label="Play music">▶</button><button class="next-btn" id="nextBtn" aria-label="Next original song">↗</button><button class="volume-btn" id="volumeBtn" aria-label="Toggle music volume">♫</button><div class="volume" aria-hidden="true"></div></div>
+            <div class="track-progress"><i></i></div>
+          </article>
+          <article class="card card-pad game-card">
+            <div class="card-top"><div><div class="card-title">cookie chaos 🍪</div><div class="card-sub">the cookie is escaping. respectfully, go get it.</div></div><span class="mini-chip">mini game</span></div>
+            <div class="cookie-field" id="cookieField"><button class="cookie-target" id="cookieTarget" aria-label="Catch the gingerbread cookie">🍪</button></div>
+            <div class="game-actions"><button class="pill start-game" id="startGame">start cookie chase</button><span class="score">caught <strong id="score">0</strong> <span id="timerLabel">· 10 sec</span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="watchlist">
+      <div class="section-head"><div><div class="section-kicker">02 / the cozy watchlist</div><h2>pick your festive film personality.</h2><p>For the “I know this scene by heart” cinematic universe.</p></div><span class="micro-tag">movie references, zero spoilers</span></div>
+      <div class="movie-strip">
+        <article class="movie-card"><span class="mood-sticker">chaotic good</span><div class="movie-emoji">🏠</div><div class="movie-mood">the tiny mastermind</div><h3>Home Alone energy</h3><p>Solo snack mission. Elaborate plan. Somehow in charge of the whole house.</p></article>
+        <article class="movie-card"><span class="mood-sticker">soft hours</span><div class="movie-emoji">💌</div><div class="movie-mood">the cozy romantic</div><h3>Holiday rom-com vibes</h3><p>Snow outside, warm lights inside, and one suspiciously perfect meet-cute.</p></article>
+        <article class="movie-card"><span class="mood-sticker">all the lore</span><div class="movie-emoji">🎄</div><div class="movie-mood">the festive maximalist</div><h3>Christmas classic mode</h3><p>Big feelings, bigger sweaters, and an ending that gets you every time.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="quests">
+      <div class="section-head"><div><div class="section-kicker">03 / low-stakes winter plans</div><h2>a very unserious to-do list.</h2><p>Small quests. Immaculate festive vibes.</p></div><span class="micro-tag">your pace, your rules</span></div>
+      <div class="bottom-grid">
+        <article class="card card-pad prompt-card"><div><div class="card-top"><div class="card-title">cocoa-fueled side quest</div><span class="mini-chip">randomizer ✨</span></div><div class="prompt" id="promptText">Make a warm drink and give it a dramatic movie title.</div></div><div class="prompt-foot"><span>the universe assigned this to you ☝</span><button id="newPrompt">new quest ↻</button></div></article>
+        <article class="card card-pad quest-card"><div class="card-top"><div><div class="card-title">tiny wins board</div><div class="card-sub">tap a quest when the vibes have been achieved</div></div><span class="mini-chip">cozy checklist</span></div>
+          <div class="quest-list" id="questList">
+            <button class="quest"><span>🧦</span>put on your elite cozy socks</button><button class="quest"><span>🍿</span>pick a movie, no scrolling spiral</button><button class="quest"><span>🕯️</span>make the room feel like a hug</button><button class="quest"><span>📸</span>take one blurry festive photo</button>
+          </div><div class="quest-count" id="questCount" aria-live="polite">0 / 4 tiny wins collected</div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>made with ✷, cocoa, and a very festive amount of CSS</span><span><strong>merry main character</strong> · a tiny internet snow day <span id="year"></span></span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const toast = $('#toast');
+    let toastTimer;
+    function showToast(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2100); }
+
+    // A light snowfall layer. The toggle also honors reduced motion from the OS.
+    const snowLayer = $('#snowfall');
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement('span'); flake.className = 'flake'; flake.textContent = i % 4 === 0 ? '✧' : '•';
+      flake.style.left = `${Math.random() * 100}%`; flake.style.fontSize = `${4 + Math.random() * 7}px`;
+      flake.style.animationDuration = `${8 + Math.random() * 15}s`; flake.style.animationDelay = `${-Math.random() * 20}s`;
+      flake.style.setProperty('--sway', `${Math.round(Math.random() * 90 - 45)}px`); snowLayer.append(flake);
+    }
+    const snowToggle = $('#snowToggle');
+    snowToggle.addEventListener('click', () => {
+      const on = snowToggle.getAttribute('aria-pressed') !== 'true';
+      snowToggle.setAttribute('aria-pressed', String(on)); snowToggle.lastElementChild.textContent = on ? 'snow on' : 'snow off'; snowLayer.hidden = !on;
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { snowLayer.hidden = true; snowToggle.setAttribute('aria-pressed', 'false'); snowToggle.lastElementChild.textContent = 'snow off'; document.body.classList.add('reduced-motion'); }
+
+    // Snow pal dress-up: accessory palettes and faces are CSS shapes, no image downloads.
+    let hatIndex = 0, scarfIndex = 0, faceIndex = 0, armsOn = true;
+    const hatColors = [['#7869a4','#f4c6d7'],['#c85b79','#ffe2a9'],['#527f79','#bcebd8'],['#3b465d','#f5f0e9']];
+    const scarfColors = ['#ed8daf','#f0bb75','#85c5bb','#a38bd4','#e2e5f0'];
+    const faces = [['◂','⌣⌣'],['◂','ᴗ'],['♡','⌒'],['◂','﹏']];
+    function bouncePal() { const pal = $('#snowpal'); pal.classList.remove('bounce'); void pal.offsetWidth; pal.classList.add('bounce'); }
+    document.querySelectorAll('[data-style]').forEach(button => button.addEventListener('click', () => {
+      const kind = button.dataset.style; bouncePal();
+      if (kind === 'hat') { hatIndex = (hatIndex + 1) % hatColors.length; const [main,trim] = hatColors[hatIndex]; $('#snowHat').style.background = main; $('#snowHat').style.boxShadow = `0 5px 0 ${trim}`; $('#snowHat').style.setProperty('--trim', trim); $('#snowStatus').textContent = 'hat check: snow-paparazzi approved ✨'; }
+      if (kind === 'scarf') { scarfIndex = (scarfIndex + 1) % scarfColors.length; $('#snowScarf').style.background = scarfColors[scarfIndex]; $('#snowStatus').textContent = 'fit check: scarf said main character 🧣'; }
+      if (kind === 'face') { faceIndex = (faceIndex + 1) % faces.length; $('.snow-nose').textContent = faces[faceIndex][0]; $('.snow-smile').textContent = faces[faceIndex][1]; $('#snowStatus').textContent = 'new face card just dropped, honestly iconic'; }
+      if (kind === 'arms') { armsOn = !armsOn; document.querySelectorAll('.snow-arm').forEach(arm => arm.style.display = armsOn ? '' : 'none'); $('#snowStatus').textContent = armsOn ? 'arms unlocked: ready for a tiny wave 👋' : 'no arms, just vibes'; }
+      if (kind === 'name') { const names = ['Sir Snowington','Frosty Biebs','Lil Flake','Snowoncé','Marshmallow CEO','Glacier Swift']; $('#snowStatus').textContent = `official introduction: ${names[Math.floor(Math.random()*names.length)]} 💌`; }
+    }));
+
+    // Original short instrumental loops made live with Web Audio. No recording or copyrighted tune.
+    const tracks = [
+      { name:'Cocoa After Hours', meta:'winter lofi · a lil sparkle mix', bpm:104, notes:[659,784,988,784,698,880,1047,880,587,698,880,698,523,659,784,659,587,698,880,698,494,587,740,587,523,659,784,659,440,523,659,523] },
+      { name:'Snow Globe FM', meta:'tiny bells · big blanket energy', bpm:116, notes:[523,659,784,659,587,698,880,698,659,784,988,784,698,880,1047,880,784,988,1175,988,880,1047,1319,1047,784,659,587,659,698,784,659,523] }
+    ];
+    let audioContext, activeNodes = [], songIndex = 0, isPlaying = false, muted = false, step = 0, timer;
+    function stopMusic() { clearTimeout(timer); activeNodes.forEach(node => { try { node.stop(); } catch {} }); activeNodes = []; }
+    function playNote(freq, start, length) {
+      if (muted || !audioContext) return;
+      const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, start); gain.gain.setValueAtTime(.0001, start); gain.gain.exponentialRampToValueAtTime(.065, start + .025); gain.gain.exponentialRampToValueAtTime(.0001, start + length);
+      osc.connect(gain); gain.connect(audioContext.destination); osc.start(start); osc.stop(start + length + .02); activeNodes.push(osc);
+      if (activeNodes.length > 48) activeNodes.splice(0,16);
+    }
+    function loopMusic() {
+      if (!isPlaying) return;
+      const track = tracks[songIndex], beat = 60 / track.bpm / 2, start = audioContext.currentTime + .018;
+      const note = track.notes[step % track.notes.length]; playNote(note, start, beat * .82);
+      if (step % 4 === 0) playNote(note / 2, start, beat * 1.55);
+      step++; timer = setTimeout(loopMusic, beat * 1000);
+    }
+    function syncPlayer() { $('#trackName').textContent = tracks[songIndex].name; $('#trackMeta').textContent = tracks[songIndex].meta; $('#playBtn').textContent = isPlaying ? 'Ⅱ' : '▶'; $('#playBtn').setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music'); $('#record').classList.toggle('playing', isPlaying); $('#equalizer').classList.toggle('on', isPlaying); $('#musicCard').classList.toggle('playing', isPlaying); }
+    $('#playBtn').addEventListener('click', async () => {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === 'suspended') await audioContext.resume();
+      isPlaying = !isPlaying; if (isPlaying) loopMusic(); else stopMusic(); syncPlayer();
+    });
+    $('#nextBtn').addEventListener('click', () => { songIndex = (songIndex + 1) % tracks.length; step = 0; if (isPlaying) { stopMusic(); loopMusic(); } syncPlayer(); showToast(`now playing: ${tracks[songIndex].name} ♬`); });
+    $('#volumeBtn').addEventListener('click', () => { muted = !muted; $('#volumeBtn').textContent = muted ? '♪̸' : '♫'; showToast(muted ? 'north pole FM: muted 🔇' : 'north pole FM: back on ♬'); });
+
+    // Gingerbread chase.
+    let score = 0, gameTimer, gameActive = false, secondsLeft = 10;
+    function endGame() { gameActive = false; clearInterval(gameTimer); $('#cookieTarget').classList.remove('active'); $('#startGame').textContent = 'play again'; $('#timerLabel').textContent = '· round over'; showToast(score >= 8 ? `iconic reflexes: ${score} cookies! 🍪` : `${score} cookie${score===1?'':'s'} secured. the rest are lore.`); }
+    $('#startGame').addEventListener('click', () => {
+      if (gameActive) return; score = 0; secondsLeft = 10; gameActive = true; $('#score').textContent = score; $('#timerLabel').textContent = '· 10 sec'; $('#startGame').textContent = 'chasing…'; $('#cookieTarget').classList.add('active');
+      gameTimer = setInterval(() => { secondsLeft--; $('#timerLabel').textContent = `· ${secondsLeft} sec`; if (secondsLeft <= 0) endGame(); }, 1000);
+    });
+    $('#cookieTarget').addEventListener('click', () => {
+      if (!gameActive) return; score++; $('#score').textContent = score; const field = $('#cookieField'); const x = 14 + Math.random() * 72, y = 39 + Math.random() * 32; $('#cookieTarget').style.left = `${x}%`; $('#cookieTarget').style.top = `${y}px`; $('#cookieTarget').style.transform = 'translateX(-50%) rotate(12deg)';
+    });
+
+    const prompts = ['Make a warm drink and give it a dramatic movie title.','Wrap one gift like the recipient is a tiny celebrity.','Build a blanket fort with suspiciously good interior design.','Send someone a “you are the plot” holiday message.','Make a snowman in your head and name them after a pop star.','Put on one song and commit to a very unserious dance.','Romanticize your snack like it is the season finale.','Wear a festive fit that says “cozy, but make it lore.”'];
+    function newPrompt() { const next = prompts[Math.floor(Math.random() * prompts.length)]; $('#promptText').textContent = next; }
+    $('#newPrompt').addEventListener('click', newPrompt);
+    $('#surpriseBtn').addEventListener('click', () => { newPrompt(); document.querySelector('#quests').scrollIntoView({behavior:'smooth'}); showToast('a side quest has entered the chat ✨'); });
+    document.querySelectorAll('.quest').forEach(quest => quest.addEventListener('click', () => { quest.classList.toggle('done'); const count = document.querySelectorAll('.quest.done').length; $('#questCount').textContent = `${count} / 4 tiny wins collected${count === 4 ? ' · snow day legend status ✨' : ''}`; if (count === 4) showToast('all tiny wins collected. immaculate vibes.'); }));
+    $('#year').textContent = `· ${new Date().getFullYear()}`;
+  </script>
+</body>
+</html>
